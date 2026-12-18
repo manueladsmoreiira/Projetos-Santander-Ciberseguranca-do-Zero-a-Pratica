@@ -1,0 +1,100 @@
+# Relatório de Atividade Prática – Simulando um Ataque de Brute Force de Senhas com Medusa e Kali Linux
+
+## 1. Objetivo
+
+Realizar testes práticos em um ambiente de laboratório, utilizando ferramentas do Kali Linux para identificar dispositivos na rede, verificar serviços disponíveis, analisar mecanismos de autenticação e executar testes controlados de força bruta e Password Spraying.
+
+## 2. Desenvolvimento da atividade
+
+### Etapa 1 – Verificação de conectividade com Ping
+
+Inicialmente, estando conectada à mesma rede que o dispositivo-alvo, foi executado o comando `ping` para verificar a comunicação entre os dispositivos.
+
+O teste foi bem-sucedido, indicando que o dispositivo estava acessível pela rede e respondia às solicitações ICMP.
+
+### Etapa 2 – Identificação de portas abertas com Nmap
+
+Após confirmar a conectividade, foi utilizada a ferramenta **Nmap** para realizar uma varredura no dispositivo-alvo.
+
+O objetivo era identificar quais portas estavam abertas e quais serviços estavam disponíveis. Durante a análise, foi identificada a porta correspondente ao serviço FTP em estado aberto.
+
+### Etapa 3 – Acesso ao serviço FTP e teste de força bruta com Medusa
+
+Após identificar o serviço FTP, foi realizada uma tentativa de conexão utilizando o protocolo.
+
+Entretanto, o serviço solicitava credenciais de autenticação (usuário e senha).
+
+Para testar a segurança do mecanismo de autenticação, foi utilizada a ferramenta **Medusa**, responsável por automatizar tentativas de autenticação utilizando combinações de usuários e senhas.
+
+O teste obteve sucesso na identificação de credenciais válidas. Com essas informações, foi possível estabelecer uma conexão com o servidor FTP do dispositivo-alvo.
+
+### Etapa 4 – Análise do formulário de login do DVWA
+
+Em seguida, foi acessada a aplicação web **DVWA (Damn Vulnerable Web Application)**, que disponibiliza funcionalidades vulneráveis para a realização de testes de segurança em ambiente controlado.
+
+Na aplicação, foi localizado um formulário de autenticação. Para compreender como as informações eram transmitidas ao servidor, foi utilizada a ferramenta de desenvolvedor do navegador.
+
+Através da análise da requisição enviada, foi possível identificar os parâmetros utilizados no processo de autenticação:
+
+- `username`: campo destinado ao nome de usuário;
+- `password`: campo destinado à senha;
+- `login`: parâmetro relacionado ao envio do formulário.
+
+Essa análise permitiu compreender quais informações eram encaminhadas ao servidor durante uma tentativa de login.
+
+### Etapa 5 – Teste de força bruta no formulário web
+
+Após identificar os parâmetros utilizados pelo formulário, o processo foi realizado novamente pelo terminal do Kali Linux.
+
+Primeiramente, foram criadas duas wordlists: uma contendo possíveis nomes de usuários e outra contendo possíveis senhas.
+
+Em seguida, a ferramenta **Medusa** foi configurada para automatizar tentativas de autenticação no formulário web do DVWA, utilizando as listas criadas anteriormente.
+
+Ao finalizar as tentativas, a ferramenta retornou uma mensagem indicando sucesso na autenticação (*Login Success*), identificando uma combinação válida de usuário e senha.
+
+### Etapa 6 – Enumeração de usuários no serviço SMB
+
+Na última parte da atividade, foram realizados testes relacionados ao serviço **SMB (Server Message Block)**, utilizado para compartilhamento de arquivos e recursos em redes.
+
+Inicialmente, foi utilizada a ferramenta **Enum4linux** para realizar a enumeração de informações do dispositivo-alvo.
+
+Durante esse processo, foi possível identificar usuários existentes no sistema, informações que posteriormente foram utilizadas no teste de autenticação.
+
+### Etapa 7 – Password Spraying no SMB
+
+Com os usuários identificados, foi preparada uma entrada utilizando o comando `echo` e encaminhada à ferramenta Medusa para realizar o teste de Password Spraying.
+
+Diferentemente do ataque de força bruta tradicional, o Password Spraying consiste em testar uma ou poucas senhas contra diferentes contas de usuários.
+
+Na atividade, a Medusa realizou 12 tentativas de autenticação, configuradas com um intervalo de 5 segundos entre cada tentativa.
+
+Ao final do processo, a ferramenta retornou a mensagem *Found*, indicando que uma credencial válida havia sido encontrada.
+
+### Etapa 8 – Conexão ao compartilhamento SMB com smbclient
+
+Após identificar as credenciais, foi utilizada a ferramenta `smbclient`, informando o endereço IP do dispositivo-alvo.
+
+Em seguida, foram inseridos o nome de usuário e a senha obtidos durante o teste de autenticação.
+
+A conexão foi estabelecida com sucesso, permitindo o acesso ao serviço SMB do dispositivo.
+
+## 3. Ferramentas utilizadas
+
+- **Kali Linux:** sistema operacional utilizado para a execução dos testes.
+- **Ping:** verificação de conectividade entre dispositivos.
+- **Nmap:** identificação de portas abertas e serviços disponíveis.
+- **FTP:** protocolo utilizado para transferência de arquivos.
+- **Medusa:** ferramenta utilizada para testes automatizados de autenticação.
+- **DVWA:** aplicação web vulnerável utilizada para práticas de segurança.
+- **Ferramentas de desenvolvedor do navegador:** análise dos parâmetros enviados pelo formulário de login.
+- **Enum4linux:** enumeração de informações e usuários relacionados ao serviço SMB.
+- **SMB:** protocolo de compartilhamento de arquivos e recursos em rede.
+- **smbclient:** ferramenta utilizada para estabelecer conexão com o serviço SMB.
+
+## 4. Conclusão
+
+A atividade permitiu colocar em prática diferentes etapas de reconhecimento e avaliação de segurança em uma rede, desde a verificação inicial de conectividade até a identificação de serviços e análise de mecanismos de autenticação.
+
+Também foi possível compreender a utilização de ferramentas como Nmap, Medusa e Enum4linux, além de observar como as informações de autenticação são transmitidas em aplicações web.
+
+Os testes demonstraram a importância da utilização de senhas fortes, políticas de bloqueio ou limitação de tentativas de autenticação e monitoramento de acessos, como medidas para reduzir os riscos de ataques de força bruta e Password Spraying.
