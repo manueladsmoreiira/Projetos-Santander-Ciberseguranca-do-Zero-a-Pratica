@@ -1,0 +1,181 @@
+# Simulação de Malware em Python: Ransomware e Keylogger
+
+## 1. Introdução
+
+Este projeto teve como objetivo estudar, na prática, o funcionamento de dois tipos de malware: **Ransomware** e **Keylogger**, utilizando a linguagem Python.
+
+A atividade foi desenvolvida em ambiente controlado, com arquivos fictícios e contas criadas exclusivamente para fins educacionais. O propósito foi compreender como essas ameaças podem comprometer a disponibilidade e a confidencialidade das informações de um usuário.
+
+O projeto foi dividido em duas etapas:
+- Simulação de um ransomware, responsável por criptografar arquivos e impedir temporariamente o acesso ao seu conteúdo.
+- Simulação de um keylogger, responsável por registrar as teclas pressionadas durante a utilização do computador.
+
+---
+
+## 2. Simulação de Ransomware
+
+### 2.1. Objetivo
+
+Desenvolver uma simulação de ransomware em Python, utilizando criptografia para tornar arquivos inacessíveis sem a chave correspondente.
+
+O funcionamento foi baseado em três etapas principais:
+1. Localização dos arquivos de teste.
+2. Criptografia dos arquivos utilizando uma chave gerada pelo programa.
+3. Criação de uma mensagem simulando uma solicitação de resgate.
+
+### 2.2. Preparação do ambiente
+
+Inicialmente, utilizando o PyCharm, criei uma pasta chamada `Malware`, onde organizei os arquivos necessários para a atividade.
+
+Dentro dessa pasta, criei:
+- Arquivos fictícios contendo senhas e informações confidenciais para simulação.
+- Um script Python responsável pela implementação do ransomware.
+
+Os arquivos utilizados foram armazenados em um diretório específico de testes, evitando qualquer alteração nos documentos reais do computador.
+
+### 2.3. Bibliotecas utilizadas
+
+Para desenvolver o script, utilizei as seguintes bibliotecas:
+
+- **Cryptography (Fernet):** utilizada para realizar a criptografia e a descriptografia dos arquivos.
+- **OS:** utilizada para percorrer diretórios, localizar arquivos e trabalhar com caminhos do sistema operacional.
+
+A biblioteca Fernet utiliza criptografia simétrica, ou seja, a mesma chave é utilizada tanto para criptografar quanto para descriptografar os dados.
+
+### 2.4. Desenvolvimento e funcionamento
+
+O desenvolvimento do script foi dividido em algumas funções:
+
+**Geração da chave de criptografia**
+
+Inicialmente, implementei uma função responsável por gerar uma chave utilizando o Fernet e salvá-la em um arquivo chamado `chave.key`.
+
+Essa chave é fundamental para recuperar os arquivos posteriormente.
+
+**Carregamento da chave**
+
+Em seguida, desenvolvi uma função para realizar a leitura da chave armazenada, permitindo que ela fosse utilizada durante o processo de criptografia.
+
+**Criptografia dos arquivos**
+
+Criei uma função responsável por abrir os arquivos em modo binário, realizar a leitura de seus conteúdos, aplicar a criptografia e salvar os dados criptografados.
+
+**Localização dos arquivos**
+
+Utilizei a biblioteca OS para percorrer o diretório de testes e identificar os arquivos que seriam utilizados na simulação.
+
+**Mensagem de resgate**
+
+Por fim, implementei uma função para criar um arquivo de texto chamado `LEIA ISSO.txt`, contendo uma mensagem fictícia informando que os arquivos haviam sido criptografados e simulando uma solicitação de pagamento para a recuperação dos dados.
+
+### 2.5. Execução
+
+Após finalizar o desenvolvimento, executei o script pelo terminal integrado do PyCharm.
+
+Durante a execução, o programa percorreu o diretório de testes, criptografou os arquivos identificados e criou a mensagem de resgate.
+
+### 2.6. Descriptografia e recuperação dos arquivos
+
+Após verificar o funcionamento da criptografia, desenvolvi um segundo script, denominado `descriptografar.py`.
+
+O objetivo foi realizar o processo inverso, utilizando a chave armazenada anteriormente.
+
+O script executou as seguintes etapas:
+- Carregamento da chave de criptografia.
+- Localização dos arquivos utilizados na simulação.
+- Descriptografia dos conteúdos.
+- Gravação dos dados recuperados.
+
+Após executar o script, os arquivos foram restaurados com sucesso.
+
+**Resultado:** foi possível observar, na prática, como a criptografia pode impedir temporariamente o acesso aos arquivos e como a chave correspondente permite recuperar os dados.
+
+---
+
+## 3. Simulação de Keylogger
+
+### 3.1. Objetivo
+
+A segunda etapa do projeto consistiu no desenvolvimento de uma simulação de keylogger utilizando Python.
+
+Um keylogger é um tipo de programa capaz de registrar as teclas pressionadas durante a utilização de um dispositivo. Dependendo de sua implementação, pode ser utilizado para capturar informações sensíveis, como senhas, mensagens e outros dados digitados pelo usuário.
+
+O objetivo da atividade foi compreender o funcionamento desse mecanismo e observar como informações digitadas podem ser registradas.
+
+### 3.2. Preparação do ambiente
+
+No PyCharm, criei uma nova pasta chamada `Keylogger` e, dentro dela, um arquivo Python denominado `keylogger.py`.
+
+Para desenvolver o projeto, foi necessário instalar a biblioteca `pynput`.
+
+**Biblioteca utilizada:**
+- **Pynput:** permite monitorar eventos de teclado e mouse por meio de listeners.
+
+### 3.3. Desenvolvimento e funcionamento
+
+O script foi estruturado para identificar os eventos de teclado e registrar as teclas pressionadas durante a execução.
+
+O funcionamento foi dividido em duas partes:
+
+**Captura das teclas**
+
+Utilizei a biblioteca Pynput para identificar os eventos do teclado.
+
+O programa foi configurado para reconhecer caracteres comuns e tratar teclas especiais, como espaço, Enter, Tab e Backspace.
+
+**Registro das informações**
+
+As informações capturadas durante o teste foram armazenadas em um arquivo de texto chamado `log.txt`.
+
+Para verificar o funcionamento, executei o programa pelo terminal e, em seguida, digitei algumas informações em um novo arquivo de texto.
+
+Foi possível observar que os caracteres digitados eram registrados no arquivo de log.
+
+### 3.4. Execução em segundo plano
+
+Na etapa seguinte, explorei a diferença entre os arquivos `.py` e `.pyw` no Windows.
+
+Arquivos com extensão `.pyw` permitem executar scripts Python sem abrir automaticamente uma janela de console, dependendo da forma como são iniciados.
+
+Essa característica foi estudada para compreender como determinados programas podem operar sem apresentar uma janela de terminal ao usuário.
+
+### 3.5. Teste de comunicação por e-mail
+
+Na última etapa, explorei o funcionamento da comunicação SMTP para compreender como aplicações Python podem enviar mensagens por e-mail.
+
+Para isso, criei uma conta de e-mail exclusivamente educacional e habilitei a verificação em duas etapas.
+
+Também utilizei uma senha de aplicativo para os testes de autenticação.
+
+As bibliotecas e recursos estudados foram:
+
+- **smtplib:** biblioteca nativa do Python para comunicação com servidores SMTP.
+- **MIMEText:** utilizada para estruturar o conteúdo de mensagens de e-mail.
+- **Threading (Timer):** recurso utilizado para estudar a execução de tarefas em intervalos determinados.
+
+O objetivo dessa etapa foi compreender o processo de autenticação em um servidor SMTP, a estrutura de uma mensagem e o funcionamento do envio programado de e-mails.
+
+---
+
+## 4. Ferramentas e tecnologias utilizadas
+
+| Ferramenta | Finalidade |
+|---|---|
+| Python | Linguagem utilizada no desenvolvimento |
+| PyCharm | Ambiente de desenvolvimento |
+| Cryptography (Fernet) | Criptografia e descriptografia |
+| OS | Manipulação de diretórios e arquivos |
+| Pynput | Monitoramento de eventos do teclado |
+| Smtplib | Comunicação com servidores SMTP |
+| MIMEText | Estruturação de mensagens de e-mail |
+| Threading | Estudo de execução de tarefas programadas |
+
+---
+
+## 6. Considerações finais
+
+A atividade proporcionou uma compreensão mais prática de como determinados tipos de malware podem comprometer a segurança de um sistema.
+
+A simulação de ransomware demonstrou como a criptografia pode ser utilizada para impedir o acesso a arquivos, enquanto a atividade com keylogger permitiu compreender os riscos envolvidos no monitoramento de entradas do teclado e na exposição de informações digitadas.
+
+Além do desenvolvimento em Python, o projeto contribuiu para ampliar meus conhecimentos sobre segurança da informação, especialmente nos aspectos relacionados à confidencialidade, integridade e disponibilidade dos dados.
