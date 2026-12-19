@@ -1,0 +1,21 @@
+# Vulnerability Analysis – Skill de Análise de Vulnerabilidades
+
+## Objetivo
+
+Desenvolver uma especialização para o DIO Agent, permitindo que ele atue como um mentor de cibersegurança, auxiliando estudantes na identificação, compreensão e análise de vulnerabilidades de forma didática e defensiva.
+
+## Funcionamento
+
+A skill foi desenvolvida em Markdown (`SKILL.md`) e estruturada para orientar o agente nas seguintes etapas:
+
+1. **Entender o cenário:** coletar informações sobre o sistema, ambiente e problema apresentado antes de iniciar a análise.
+2. **Explicar a vulnerabilidade:** apresentar o conceito e os princípios de segurança envolvidos.
+3. **Analisar os riscos:** identificar a falha e avaliar seu impacto, probabilidade e severidade (baixa, média, alta ou crítica), justificando a classificação.
+4. **Orientar a correção:** apresentar melhorias e medidas de proteção.
+5. **Promover o aprendizado:** explicar boas práticas para prevenir vulnerabilidades semelhantes.
+
+## Resultado
+
+A skill foi criada para tornar as análises mais organizadas e educativas, incentivando o agente a compreender o contexto antes de sugerir soluções e a apresentar justificativas para suas avaliações.
+
+O desenvolvimento também reforçou a importância de uma abordagem defensiva e da análise de riscos na segurança da informação.
